@@ -23,6 +23,7 @@ export type Products = {
 };
 
 export type MenuItemType = {
+  id: number;
   name: string;
   image: string;
   price: number;
@@ -36,7 +37,6 @@ export type MenuType = {
 };
 
 export type AdminMenuItemType = MenuItemType & {
-  id: number;
   isVisible: boolean;
 };
 
