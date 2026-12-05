@@ -1,7 +1,6 @@
 import axios from 'axios';
 import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import Header from '../../components/Header/Header';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/auth';
 import type { CreateProductPayload, ProductCategory } from '../../protocols';
 import { PRODUCT_CATEGORY_OPTIONS } from '../../protocols';
@@ -14,15 +13,12 @@ import {
   Input,
   Label,
   Message,
-  NavLinks,
   PageContainer,
   PreviewImage,
-  SecondaryButton,
   Select,
   SubmitButton,
   Subtitle,
   TextArea,
-  TextLink,
   Title,
 } from './style';
 
@@ -111,102 +107,82 @@ export default function AdminPage() {
     }
   }
 
-  function handleLogout() {
-    logout();
-    navigate('/login', { replace: true });
-  }
-
   return (
-    <>
-      <Header />
-      <PageContainer>
-        <Card onSubmit={handleSubmit}>
-          <Title>Novo item no cardápio</Title>
-          <Subtitle>Preencha os dados do produto</Subtitle>
+    <PageContainer>
+      <Card onSubmit={handleSubmit}>
+        <Title>Novo item no cardápio</Title>
+        <Subtitle>Preencha os dados do produto</Subtitle>
 
-          <FieldGroup>
-            <Label htmlFor="name">Nome</Label>
-            <Input
-              id="name"
-              value={form.name}
-              onChange={(e) => updateField('name', e.target.value)}
-              required
-            />
-          </FieldGroup>
+        <FieldGroup>
+          <Label htmlFor="name">Nome</Label>
+          <Input
+            id="name"
+            value={form.name}
+            onChange={(e) => updateField('name', e.target.value)}
+            required
+          />
+        </FieldGroup>
 
-          <FieldGroup>
-            <Label htmlFor="price">Preço (R$)</Label>
-            <Input
-              id="price"
-              type="number"
-              min="0"
-              step="0.01"
-              value={form.price || ''}
-              onChange={(e) => updateField('price', Number(e.target.value))}
-              required
-            />
-          </FieldGroup>
+        <FieldGroup>
+          <Label htmlFor="price">Preço (R$)</Label>
+          <Input
+            id="price"
+            type="number"
+            min="0"
+            step="0.01"
+            value={form.price || ''}
+            onChange={(e) => updateField('price', Number(e.target.value))}
+            required
+          />
+        </FieldGroup>
 
-          <FieldGroup>
-            <Label htmlFor="type">Categoria</Label>
-            <Select
-              id="type"
-              value={form.type}
-              onChange={(e) => updateField('type', e.target.value as ProductCategory)}
-            >
-              {PRODUCT_CATEGORY_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </Select>
-          </FieldGroup>
+        <FieldGroup>
+          <Label htmlFor="type">Categoria</Label>
+          <Select
+            id="type"
+            value={form.type}
+            onChange={(e) => updateField('type', e.target.value as ProductCategory)}
+          >
+            {PRODUCT_CATEGORY_OPTIONS.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </Select>
+        </FieldGroup>
 
-          <FieldGroup>
-            <Label htmlFor="description">Descrição</Label>
-            <TextArea
-              id="description"
-              value={form.description}
-              onChange={(e) => updateField('description', e.target.value)}
-              required
-            />
-          </FieldGroup>
+        <FieldGroup>
+          <Label htmlFor="description">Descrição</Label>
+          <TextArea
+            id="description"
+            value={form.description}
+            onChange={(e) => updateField('description', e.target.value)}
+            required
+          />
+        </FieldGroup>
 
-          <FieldGroup>
-            <Label htmlFor="image">Imagem do produto</Label>
-            <Input
-              id="image"
-              type="file"
-              accept="image/jpeg,image/png,image/webp,image/gif"
-              onChange={(e) => handleImageChange(e.target.files)}
-              required
-            />
-            <Hint>JPEG, PNG, WEBP ou GIF. A imagem será enviada para o Cloudinary.</Hint>
-            {previewUrl ? <PreviewImage src={previewUrl} alt="Pré-visualização" /> : null}
-          </FieldGroup>
+        <FieldGroup>
+          <Label htmlFor="image">Imagem do produto</Label>
+          <Input
+            id="image"
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/gif"
+            onChange={(e) => handleImageChange(e.target.files)}
+            required
+          />
+          <Hint>JPEG, PNG, WEBP ou GIF. A imagem será enviada para o Cloudinary.</Hint>
+          {previewUrl ? <PreviewImage src={previewUrl} alt="Pré-visualização" /> : null}
+        </FieldGroup>
 
-          {error ? <Message $variant="error">{error}</Message> : null}
-          {success ? <Message $variant="success">{success}</Message> : null}
+        {error ? <Message $variant="error">{error}</Message> : null}
+        {success ? <Message $variant="success">{success}</Message> : null}
 
-          <Actions>
-            <SubmitButton type="submit" disabled={loading}>
-              {loading ? 'Salvando...' : 'Adicionar ao cardápio'}
-            </SubmitButton>
-            <SecondaryButton type="button" onClick={handleLogout}>
-              Sair
-            </SecondaryButton>
-          </Actions>
-
-          <NavLinks>
-            <TextLink as={Link} to="/admin/cardapio">
-              Gerenciar cardápio
-            </TextLink>
-            <TextLink as={Link} to="/">
-              Ver cardápio do cliente
-            </TextLink>
-          </NavLinks>
-        </Card>
-      </PageContainer>
-    </>
+        <Actions>
+          <SubmitButton type="submit" disabled={loading}>
+            {loading ? 'Salvando...' : 'Adicionar ao cardápio'}
+          </SubmitButton>
+        </Actions>
+      </Card>
+    </PageContainer>
   );
 }

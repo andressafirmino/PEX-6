@@ -7,27 +7,34 @@ import { useAuth } from '../../context/auth';
 import { ItemsContext } from '../../context/items';
 import { HomeContainer, PreviewNotice } from './style';
 
-export default function HomePage() {
+type HomePageProps = {
+  embedded?: boolean;
+};
+
+export default function HomePage({ embedded = false }: HomePageProps) {
   const { isAdmin } = useAuth();
   const { setSelectedItems, setSelected } = useContext(ItemsContext);
+  const isPreview = isAdmin || embedded;
 
   useEffect(() => {
-    if (!isAdmin) return;
+    if (!isPreview) return;
     setSelectedItems([]);
     setSelected(false);
-  }, [isAdmin, setSelected, setSelectedItems]);
+  }, [isPreview, setSelected, setSelectedItems]);
 
   return (
-    <HomeContainer>
-      {isAdmin ? (
+    <HomeContainer $embedded={embedded}>
+      {isPreview ? (
         <PreviewNotice>
-          Visualização do cardápio do cliente. Para gerenciar itens, use a Área admin.
+          {embedded
+            ? 'Visualização do cardápio do cliente. Pedidos ficam desabilitados nesta prévia.'
+            : 'Visualização do cardápio do cliente. Para gerenciar itens, use a Área admin.'}
         </PreviewNotice>
       ) : null}
       <Snacks />
       <Drinks />
       <Desserts />
-      {!isAdmin ? <FinishButton /> : null}
+      {!isPreview ? <FinishButton /> : null}
     </HomeContainer>
   );
 }
