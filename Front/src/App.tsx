@@ -4,6 +4,7 @@ import Header from './components/Header/Header';
 import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
 import AuthProvider from './context/auth';
 import ItemsProvider from './context/items';
+import AdminEditProductPage from './pages/AdminEditProductPage/AdminEditProductPage';
 import AdminMenuPage from './pages/AdminMenuPage/AdminMenuPage';
 import AdminPage from './pages/AdminPage/AdminPage';
 import HomePage from './pages/HomePage/HomePage';
@@ -35,6 +36,7 @@ function App() {
             <Route index element={<Navigate to="cardapio" replace />} />
             <Route path="cardapio" element={<AdminMenuPage />} />
             <Route path="cadastro" element={<AdminPage />} />
+            <Route path="produtos/:id/editar" element={<AdminEditProductPage />} />
             <Route
               path="preview"
               element={

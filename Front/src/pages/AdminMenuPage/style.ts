@@ -51,7 +51,7 @@ export const CategoryTitle = styled.h2`
   margin: 0;
 `;
 
-export const ProductRow = styled.label`
+export const ProductRow = styled.div`
   display: grid;
   grid-template-columns: 56px 1fr auto;
   gap: 12px;
@@ -60,7 +60,32 @@ export const ProductRow = styled.label`
   border: 1px solid ${colors.cardBorder};
   border-radius: 8px;
   background-color: ${colors.white};
+`;
+
+export const ProductActions = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 10px;
+`;
+
+export const EditLink = styled.a`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid ${colors.cardBorder};
+  border-radius: 8px;
+  background-color: ${colors.pageBg};
+  color: ${colors.brand};
+  font-size: 16px;
+  line-height: 1;
+  text-decoration: none;
   cursor: pointer;
+
+  &:hover {
+    border-color: ${colors.brand};
+  }
 `;
 
 export const ProductThumb = styled.img`
