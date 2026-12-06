@@ -58,6 +58,12 @@ export type CreateProductPayload = {
   image: File;
 };
 
+export type UpdateProductPayload = {
+  price: number;
+  description: string;
+  image?: File;
+};
+
 export type ProductRecord = {
   id: number;
   name: string;

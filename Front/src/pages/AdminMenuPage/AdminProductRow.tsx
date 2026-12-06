@@ -1,5 +1,8 @@
+import { Link } from 'react-router-dom';
 import type { AdminMenuItemType } from '../../protocols';
 import {
+  EditLink,
+  ProductActions,
   ProductInfo,
   ProductMeta,
   ProductName,
@@ -32,12 +35,22 @@ export default function AdminProductRow({ product, onToggle }: AdminProductRowPr
           {product.isVisible ? ' · Visível' : ' · Oculto'}
         </ProductMeta>
       </ProductInfo>
-      <VisibilityToggle
-        type="checkbox"
-        checked={product.isVisible}
-        onChange={onToggle}
-        aria-label={`Exibir ${product.name} no cardápio`}
-      />
+      <ProductActions>
+        <EditLink
+          as={Link}
+          to={`/admin/produtos/${product.id}/editar`}
+          aria-label={`Editar ${product.name}`}
+          title="Editar produto"
+        >
+          ✎
+        </EditLink>
+        <VisibilityToggle
+          type="checkbox"
+          checked={product.isVisible}
+          onChange={onToggle}
+          aria-label={`Exibir ${product.name} no cardápio`}
+        />
+      </ProductActions>
     </ProductRow>
   );
 }

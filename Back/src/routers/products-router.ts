@@ -5,8 +5,14 @@ import {
   requireProductImage,
   uploadProductImage,
   validateBody,
+  validateParams,
 } from '@/middlewares';
-import { productSchema, productVisibilitySchema } from '@/schemas';
+import {
+  productIdParamsSchema,
+  productSchema,
+  productUpdateSchema,
+  productVisibilitySchema,
+} from '@/schemas';
 import { Router } from 'express';
 
 const productsRouter = Router();
@@ -19,12 +25,28 @@ productsRouter
     ensureAdmin,
     productsController.getAdminProducts,
   )
+  .get(
+    '/:id',
+    authenticateToken,
+    ensureAdmin,
+    validateParams(productIdParamsSchema),
+    productsController.getProductById,
+  )
   .patch(
     '/visibility',
     authenticateToken,
     ensureAdmin,
     validateBody(productVisibilitySchema),
     productsController.patchVisibility,
+  )
+  .patch(
+    '/:id',
+    authenticateToken,
+    ensureAdmin,
+    uploadProductImage,
+    validateParams(productIdParamsSchema),
+    validateBody(productUpdateSchema),
+    productsController.patchProduct,
   )
   .post(
     '/',
