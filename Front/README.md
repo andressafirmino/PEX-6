@@ -1,8 +1,8 @@
-# PEX 5 — Frontend
+# PEX 6 — Frontend
 
-Snack bar SPA: customer menu (WhatsApp checkout) and admin area (login, product create, visibility management).
+Snack bar SPA: customer menu with quantities (WhatsApp checkout) and admin area (sidebar, create/edit products, visibility, preview).
 
-Repository: [andressafirmino/PEX-5](https://github.com/andressafirmino/PEX-5)
+Repository: [andressafirmino/PEX-6](https://github.com/andressafirmino/PEX-6)
 
 ---
 
@@ -21,16 +21,20 @@ Recommended Node version: aligned with the backend (**v22+**).
 ## Features
 
 ### Customer (`/`)
-- Lists **visible** products from the API
-- Item selection, live total, and checkout modal
-- Confirm redirects to WhatsApp with a pre-filled order message
+- Lists **visible** products from the API (each item includes `id`)
+- Quantity controls (`+` / `−`); at quantity 1, `−` removes the item
+- Live total and checkout modal
+- Confirm redirects to WhatsApp with a pre-filled order message (including quantities)
 
 ### Admin
 - `/login` — authentication
-- `/admin/cardapio` — choose what appears on the customer menu (batch save)
+- Shared layout with **sidebar**: cardápio, cadastro, preview, logout
+- `/admin/cardapio` — visibility (batch save) and pencil to edit
 - `/admin/cadastro` — create a product with image upload
-- Header: **Admin area** link only when `role === admin`
-- On `/`, admins **do not** build orders (customer menu preview only)
+- `/admin/produtos/:id/editar` — edit name, category, price, description; optional image change
+- `/admin/preview` — customer menu preview inside the admin shell
+- Header on `/`: **Admin area** link only when `role === admin`
+- On `/` and `/admin/preview`, admins **do not** build orders
 
 ---
 
@@ -70,10 +74,12 @@ The app is usually available at [http://localhost:5173](http://localhost:5173).
 | `/` | Public | Menu / order (admin: read-only preview) |
 | `/login` | Public | Admin login |
 | `/admin` | Admin | Redirects to `/admin/cardapio` |
-| `/admin/cardapio` | Admin | Product visibility |
+| `/admin/cardapio` | Admin | Product visibility + edit |
 | `/admin/cadastro` | Admin | Product create + image |
+| `/admin/produtos/:id/editar` | Admin | Product edit |
+| `/admin/preview` | Admin | Customer menu preview |
 
-`/admin/*` routes use `ProtectedRoute` (must be authenticated as admin).
+`/admin/*` routes use `ProtectedRoute` (must be authenticated as admin) and `AdminLayout` (sidebar).
 
 ---
 
@@ -92,8 +98,10 @@ The app is usually available at [http://localhost:5173](http://localhost:5173).
 
 The frontend consumes, among others:
 
-- `GET /products` — customer menu
+- `GET /products` — customer menu (includes `id`)
 - `GET /products/admin` — admin menu (with `isVisible`)
+- `GET /products/:id` — load product for edit
+- `PATCH /products/:id` — update product (`FormData`; image optional)
 - `PATCH /products/visibility` — save visibility
 - `POST /products` — create product (`FormData` + `image` file)
 - Auth routes under `/users` (sign-in)

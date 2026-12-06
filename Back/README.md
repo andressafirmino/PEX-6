@@ -1,8 +1,8 @@
-# PEX 5 — Backend (API)
+# PEX 6 — Backend (API)
 
-REST API for the snack bar: admin authentication, product catalog, Cloudinary image upload, and menu visibility control.
+REST API for the snack bar: admin authentication, product catalog, Cloudinary image upload, product update, and menu visibility control.
 
-Repository: [andressafirmino/PEX-5](https://github.com/andressafirmino/PEX-5)
+Repository: [andressafirmino/PEX-6](https://github.com/andressafirmino/PEX-6)
 
 ---
 
@@ -13,15 +13,17 @@ Repository: [andressafirmino/PEX-5](https://github.com/andressafirmino/PEX-5)
 - Prisma ORM + PostgreSQL
 - Cloudinary (images)
 - JWT (admin auth)
-- Multer (multipart product create)
+- Multer (multipart product create/update)
 
 ---
 
 ## Features
 
 - Admin sign-in
-- Public list of **visible** products (`GET /products`)
+- Public list of **visible** products (`GET /products`), including product `id`
 - Admin list with `id` and `isVisible` (`GET /products/admin`)
+- Single product for admin edit (`GET /products/:id`)
+- Product update (`PATCH /products/:id`): name, category (`type`), price, description; image optional
 - Batch visibility update (`PATCH /products/visibility`)
 - Product create with image (`POST /products`, `multipart/form-data`)
   - Upload to Cloudinary
@@ -94,12 +96,26 @@ Health check: [http://localhost:4000/health](http://localhost:4000/health)
 
 | Method | Route | Auth | Description |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/products` | — | Customer menu (`isVisible: true` only) |
+| `GET` | `/products` | — | Customer menu (`isVisible: true` only), with `id` |
 | `GET` | `/products/admin` | Admin | All products by category, with visibility flag |
+| `GET` | `/products/:id` | Admin | Single product for edit |
+| `PATCH` | `/products/:id` | Admin | Update fields; `multipart` with optional `image` |
 | `PATCH` | `/products/visibility` | Admin | Body `{ "products": [{ "id", "isVisible" }] }` |
 | `POST` | `/products` | Admin | `multipart`: `name`, `price`, `description`, `type`, `image` |
 
 Valid `type` values: `snacks`, `drinks`, `desserts`.
+
+### Update body (`PATCH /products/:id`)
+
+`multipart/form-data` fields:
+
+| Field | Required | Notes |
+| :--- | :--- | :--- |
+| `name` | yes | Trimmed string |
+| `price` | yes | Positive number |
+| `description` | yes | Trimmed string |
+| `type` | yes | `snacks` \| `drinks` \| `desserts` |
+| `image` | no | If omitted, keeps the current `imageUrl` |
 
 ---
 

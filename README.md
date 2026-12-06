@@ -1,8 +1,8 @@
-# PEX 5 — Restaurant Order Management System
+# PEX 6 — Restaurant Order Management System
 
-Evolution of [PEX 4](https://github.com/andressafirmino/PEX-4). Full-stack solution with a customer menu, an admin panel, and a REST API.
+Evolution of [PEX 5](https://github.com/andressafirmino/PEX-5). Full-stack snack bar: customer menu with quantities, admin panel with sidebar, product CRUD (create/edit + visibility), and a REST API.
 
-Repository: [andressafirmino/PEX-5](https://github.com/andressafirmino/PEX-5)
+Repository: [andressafirmino/PEX-6](https://github.com/andressafirmino/PEX-6)
 
 ---
 
@@ -25,15 +25,17 @@ Detailed docs:
 
 ### Customer Experience
 - Browse the menu (only **visible** products)
-- Select items with a live total
-- Review the order in a modal and send it via WhatsApp
+- Select **multiple units** of each product (`+` / `−`; `−` at quantity 1 removes the item)
+- Live total, order review modal, and WhatsApp checkout with quantities
 
 ### Administrative Management
 - Protected admin login
+- Shared **admin sidebar**: Gerenciamento de cardápio, Cadastrar produto, Ver cardápio do cliente, Sair
 - **Create product** (`/admin/cadastro`) with image upload (Cloudinary)
-- **Manage menu** (`/admin/cardapio`): choose what customers see (batch save)
-- On the customer menu (`/`), admins only preview (no order building)
-- **Admin area** link in the header when logged in as admin
+- **Manage menu** (`/admin/cardapio`): visibility toggles + edit (pencil)
+- **Edit product** (`/admin/produtos/:id/editar`): name, category, price, description; optional new image
+- **Customer preview** (`/admin/preview`) inside the admin layout (no order building)
+- On the public menu (`/`), logged-in admins still preview only (no checkout)
 
 ### Data and media
 - Images hosted on **Cloudinary** (the database stores only the URL in `imageUrl`)
@@ -57,8 +59,8 @@ Detailed docs:
 ### 1. Clone
 
 ```bash
-git clone https://github.com/andressafirmino/PEX-5.git
-cd PEX-5
+git clone https://github.com/andressafirmino/PEX-6.git
+cd PEX-6
 ```
 
 ### 2. Backend
@@ -99,20 +101,21 @@ App: usually [http://localhost:5173](http://localhost:5173)
 | :--- | :--- | :--- |
 | `/` | Customer (and admin preview) | Menu / order |
 | `/login` | Admin | Authentication |
-| `/admin/cardapio` | Admin | Product visibility |
+| `/admin/cardapio` | Admin | Visibility + edit entry |
 | `/admin/cadastro` | Admin | New product + image |
+| `/admin/produtos/:id/editar` | Admin | Edit product |
+| `/admin/preview` | Admin | Customer menu preview |
 
 ---
 
 ## Branching
 
-- `main` — stable base
+- `main` — stable base / releases
 - `dev` — feature integration
-- Features land via PR into `dev` (e.g. Cloudinary, visibility)
+- Features land via PR into `dev` (sidebar, product update, cart quantities)
 
 ---
 
 ## Future work (out of current scope)
 
-- Edit an existing product (fields and/or image)
 - Optional image on create, with visibility rules tied to whether an image was provided
