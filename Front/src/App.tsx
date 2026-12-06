@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import AdminLayout from './components/AdminLayout/AdminLayout';
 import Header from './components/Header/Header';
 import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
 import AuthProvider from './context/auth';
@@ -25,24 +26,16 @@ function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route
             path="/admin"
-            element={<Navigate to="/admin/cardapio" replace />}
-          />
-          <Route
-            path="/admin/cardapio"
             element={
               <ProtectedRoute>
-                <AdminMenuPage />
+                <AdminLayout />
               </ProtectedRoute>
             }
-          />
-          <Route
-            path="/admin/cadastro"
-            element={
-              <ProtectedRoute>
-                <AdminPage />
-              </ProtectedRoute>
-            }
-          />
+          >
+            <Route index element={<Navigate to="cardapio" replace />} />
+            <Route path="cardapio" element={<AdminMenuPage />} />
+            <Route path="cadastro" element={<AdminPage />} />
+          </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>

@@ -3,8 +3,7 @@ import { colors } from '../../styles/theme';
 
 export const PageContainer = styled.div`
   width: 100%;
-  min-height: calc(100vh - 92px);
-  margin-top: 92px;
+  flex: 1;
   background-color: ${colors.pageBg};
   display: flex;
   justify-content: center;
@@ -138,32 +137,8 @@ export const SaveButton = styled.button`
   }
 `;
 
-export const SecondaryButton = styled.button`
-  width: 100%;
-  height: 40px;
-  border: 1px solid ${colors.brand};
-  border-radius: 50px;
-  background-color: transparent;
-  color: ${colors.brand};
-  font-size: 15px;
-  cursor: pointer;
-`;
-
 export const Message = styled.p<{ $variant: 'error' | 'success' }>`
   font-size: 14px;
   margin: 0;
   color: ${(props) => (props.$variant === 'error' ? colors.error : colors.success)};
-`;
-
-export const NavLinks = styled.div`
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-`;
-
-export const TextLink = styled.a`
-  font-size: 14px;
-  color: ${colors.brand};
-  cursor: pointer;
 `;

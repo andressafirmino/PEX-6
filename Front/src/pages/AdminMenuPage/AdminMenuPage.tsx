@@ -1,7 +1,6 @@
 import axios from 'axios';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import Header from '../../components/Header/Header';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/auth';
 import type {
   AdminMenuItemType,
@@ -16,13 +15,10 @@ import {
   Actions,
   EmptyCategory,
   Message,
-  NavLinks,
   PageContainer,
   Panel,
   SaveButton,
-  SecondaryButton,
   Subtitle,
-  TextLink,
   Title,
 } from './style';
 import { flattenMenu, getErrorMessage } from './utils';
@@ -112,69 +108,49 @@ export default function AdminMenuPage() {
     }
   }
 
-  function handleLogout() {
-    logout();
-    navigate('/login', { replace: true });
-  }
-
   return (
-    <>
-      <Header />
-      <PageContainer>
-        <Panel>
-          <Title>Gerenciar cardápio</Title>
-          <Subtitle>
-            Marque os produtos que o cliente verá. As alterações só valem após Salvar.
-          </Subtitle>
+    <PageContainer>
+      <Panel>
+        <Title>Gerenciar cardápio</Title>
+        <Subtitle>
+          Marque os produtos que o cliente verá. As alterações só valem após Salvar.
+        </Subtitle>
 
-          {loading ? <EmptyCategory>Carregando produtos...</EmptyCategory> : null}
+        {loading ? <EmptyCategory>Carregando produtos...</EmptyCategory> : null}
 
-          {!loading && !hasProducts ? (
-            <EmptyCategory>Nenhum produto cadastrado ainda.</EmptyCategory>
-          ) : null}
+        {!loading && !hasProducts ? (
+          <EmptyCategory>Nenhum produto cadastrado ainda.</EmptyCategory>
+        ) : null}
 
-          {!loading
-            ? PRODUCT_CATEGORY_OPTIONS.map(({ value, label }) => (
-                <AdminCategorySection
-                  key={value}
-                  label={label}
-                  products={menu[value]}
-                  onToggle={(productId) => toggleVisibility(value, productId)}
-                />
-              ))
-            : null}
+        {!loading
+          ? PRODUCT_CATEGORY_OPTIONS.map(({ value, label }) => (
+              <AdminCategorySection
+                key={value}
+                label={label}
+                products={menu[value]}
+                onToggle={(productId) => toggleVisibility(value, productId)}
+              />
+            ))
+          : null}
 
-          {saveStatus === 'error' && feedback ? (
-            <Message $variant="error">{feedback}</Message>
-          ) : null}
-          {saveStatus === 'success' && feedback ? (
-            <Message $variant="success">{feedback}</Message>
-          ) : null}
+        {saveStatus === 'error' && feedback ? (
+          <Message $variant="error">{feedback}</Message>
+        ) : null}
+        {saveStatus === 'success' && feedback ? (
+          <Message $variant="success">{feedback}</Message>
+        ) : null}
 
-          <Actions>
-            <SaveButton
-              key={saveStatus}
-              type="button"
-              onClick={() => void handleSave()}
-              disabled={loading || isSaving || !hasProducts}
-            >
-              {isSaving ? 'Salvando...' : 'Salvar'}
-            </SaveButton>
-            <SecondaryButton type="button" onClick={handleLogout}>
-              Sair
-            </SecondaryButton>
-          </Actions>
-
-          <NavLinks>
-            <TextLink as={Link} to="/admin/cadastro">
-              Cadastrar produto
-            </TextLink>
-            <TextLink as={Link} to="/">
-              Ver cardápio do cliente
-            </TextLink>
-          </NavLinks>
-        </Panel>
-      </PageContainer>
-    </>
+        <Actions>
+          <SaveButton
+            key={saveStatus}
+            type="button"
+            onClick={() => void handleSave()}
+            disabled={loading || isSaving || !hasProducts}
+          >
+            {isSaving ? 'Salvando...' : 'Salvar'}
+          </SaveButton>
+        </Actions>
+      </Panel>
+    </PageContainer>
   );
 }
