@@ -23,6 +23,7 @@ export type Products = {
 };
 
 export type MenuItemType = {
+  id: number;
   name: string;
   image: string;
   price: number;
@@ -36,7 +37,6 @@ export type MenuType = {
 };
 
 export type AdminMenuItemType = MenuItemType & {
-  id: number;
   isVisible: boolean;
 };
 
@@ -47,6 +47,14 @@ export type AdminMenuType = {
 };
 
 export type ProductVisibilityUpdate = Pick<AdminMenuItemType, 'id' | 'isVisible'>;
+
+export type ProductUpdateData = {
+  name: string;
+  price: number;
+  description: string;
+  type: ProductCategory;
+  imageUrl?: string;
+};
 
 export type Admin = {
   user: string;

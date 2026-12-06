@@ -1,11 +1,21 @@
-import { CheckIcon, DescriptionDrink, DrinkContainer, ImageDrink, NameDrink, PriceDrink } from './style';
-import type { MenuItemType } from '../../protocols';
 import { useContext } from 'react';
 import { ItemsContext } from '../../context/items';
+import type { MenuItemType } from '../../protocols';
+import { useAuth } from '../../context/auth';
+import QuantityControls from '../QuantityControls/QuantityControls';
+import {
+  DescriptionDrink,
+  DrinkContainer,
+  ImageDrink,
+  NameDrink,
+  PriceDrink,
+} from './style';
 
 export default function Drink({ drink }: { drink: MenuItemType }) {
-  const { selectedItems } = useContext(ItemsContext);
-  const selected = selectedItems.some((item) => item.name === drink.name);
+  const { getQuantity, increaseItem, decreaseItem } = useContext(ItemsContext);
+  const { isAdmin } = useAuth();
+  const quantity = getQuantity(drink.id);
+  const selected = quantity > 0;
 
   return (
     <DrinkContainer className={selected ? 'selected' : ''}>
@@ -23,7 +33,12 @@ export default function Drink({ drink }: { drink: MenuItemType }) {
             currency: 'BRL',
           }).format(drink.price)}
         </p>
-        {selected ? <CheckIcon></CheckIcon> : <></>}
+        <QuantityControls
+          quantity={quantity}
+          disabled={isAdmin}
+          onIncrease={() => increaseItem(drink)}
+          onDecrease={() => decreaseItem(drink.id)}
+        />
       </PriceDrink>
     </DrinkContainer>
   );

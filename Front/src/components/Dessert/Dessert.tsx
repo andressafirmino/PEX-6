@@ -1,18 +1,21 @@
+import { useContext } from 'react';
+import { ItemsContext } from '../../context/items';
+import type { MenuItemType } from '../../protocols';
+import { useAuth } from '../../context/auth';
+import QuantityControls from '../QuantityControls/QuantityControls';
 import {
-  CheckIcon,
   DescriptionDessert,
   DessertContainer,
   ImageDessert,
   NameDessert,
   PriceDessert,
 } from './style';
-import type { MenuItemType } from '../../protocols';
-import { useContext } from 'react';
-import { ItemsContext } from '../../context/items';
 
 export default function Dessert({ dessert }: { dessert: MenuItemType }) {
-  const { selectedItems } = useContext(ItemsContext);
-  const selected = selectedItems.some((item) => item.name === dessert.name);
+  const { getQuantity, increaseItem, decreaseItem } = useContext(ItemsContext);
+  const { isAdmin } = useAuth();
+  const quantity = getQuantity(dessert.id);
+  const selected = quantity > 0;
 
   return (
     <DessertContainer className={selected ? 'selected' : ''}>
@@ -30,7 +33,12 @@ export default function Dessert({ dessert }: { dessert: MenuItemType }) {
             currency: 'BRL',
           }).format(dessert.price)}
         </p>
-        {selected ? <CheckIcon></CheckIcon> : <></>}
+        <QuantityControls
+          quantity={quantity}
+          disabled={isAdmin}
+          onIncrease={() => increaseItem(dessert)}
+          onDecrease={() => decreaseItem(dessert.id)}
+        />
       </PriceDessert>
     </DessertContainer>
   );

@@ -1,3 +1,4 @@
+import { notFoundError } from '@/errors';
 import {
   AdminMenuItemType,
   AdminMenuType,
@@ -5,6 +6,7 @@ import {
   MenuType,
   ProductCategory,
   Products,
+  ProductUpdateData,
   ProductVisibilityUpdate,
 } from '@/protocols';
 import { productsRepository } from '@/repositories';
@@ -24,12 +26,14 @@ function isProductCategory(type: string): type is ProductCategory {
 }
 
 function toMenuItem(product: {
+  id: number;
   name: string;
   price: number;
   description: string;
   imageUrl: string | null;
 }): MenuItemType {
   return {
+    id: product.id,
     name: product.name,
     price: product.price,
     description: product.description,
@@ -90,6 +94,19 @@ async function postProduct(newProduct: Products) {
   });
 }
 
+async function getProductById(id: number) {
+  const product = await productsRepository.getProductById(id);
+  if (!product) {
+    throw notFoundError('Produto não encontrado.');
+  }
+  return product;
+}
+
+async function updateProduct(id: number, data: ProductUpdateData) {
+  await getProductById(id);
+  return productsRepository.updateProduct(id, data);
+}
+
 async function updateVisibility(updates: ProductVisibilityUpdate[]) {
   await productsRepository.updateVisibility(updates);
   return getAdminProducts();
@@ -98,6 +115,8 @@ async function updateVisibility(updates: ProductVisibilityUpdate[]) {
 export const productsService = {
   getProducts,
   getAdminProducts,
+  getProductById,
   postProduct,
+  updateProduct,
   updateVisibility,
 };

@@ -1,12 +1,16 @@
 export type MenuItemType = {
+  id: number;
   name: string;
   image: string;
   price: number;
   description: string;
 };
 
+export type CartItemType = MenuItemType & {
+  quantity: number;
+};
+
 export type AdminMenuItemType = MenuItemType & {
-  id: number;
   isVisible: boolean;
 };
 
@@ -56,6 +60,14 @@ export type CreateProductPayload = {
   description: string;
   type: ProductCategory;
   image: File;
+};
+
+export type UpdateProductPayload = {
+  name: string;
+  price: number;
+  description: string;
+  type: ProductCategory;
+  image?: File;
 };
 
 export type ProductRecord = {
