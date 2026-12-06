@@ -35,6 +35,14 @@ function App() {
             <Route index element={<Navigate to="cardapio" replace />} />
             <Route path="cardapio" element={<AdminMenuPage />} />
             <Route path="cadastro" element={<AdminPage />} />
+            <Route
+              path="preview"
+              element={
+                <ItemsProvider>
+                  <HomePage embedded />
+                </ItemsProvider>
+              }
+            />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

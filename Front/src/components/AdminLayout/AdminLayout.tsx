@@ -32,7 +32,7 @@ export default function AdminLayout() {
         <NavList>
           <SidebarLink to="/admin/cardapio">Gerenciamento de cardápio</SidebarLink>
           <SidebarLink to="/admin/cadastro">Cadastrar produto</SidebarLink>
-          <SidebarLink to="/">Ver cardápio do cliente</SidebarLink>
+          <SidebarLink to="/admin/preview">Ver cardápio do cliente</SidebarLink>
         </NavList>
 
         <LogoutButton type="button" onClick={handleLogout}>
