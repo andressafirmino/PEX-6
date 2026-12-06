@@ -1,17 +1,6 @@
 import styled from 'styled-components';
 import { colors } from '../../styles/theme';
 
-export const MetaLine = styled.p`
-  font-size: 14px;
-  color: ${colors.textMuted};
-  margin: 0;
-
-  strong {
-    color: ${colors.text};
-    font-weight: 500;
-  }
-`;
-
 export const CurrentImageLabel = styled.span`
   font-size: 14px;
   color: ${colors.text};

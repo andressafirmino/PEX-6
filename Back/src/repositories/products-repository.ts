@@ -37,8 +37,10 @@ async function updateProduct(id: number, data: ProductUpdateData) {
   return prisma.products.update({
     where: { id },
     data: {
+      name: data.name,
       price: data.price,
       description: data.description,
+      type: data.type,
       ...(data.imageUrl !== undefined ? { imageUrl: data.imageUrl } : {}),
     },
   });

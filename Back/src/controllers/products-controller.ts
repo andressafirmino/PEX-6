@@ -43,20 +43,23 @@ async function postProducts(req: Request, res: Response) {
 
 async function patchProduct(req: Request, res: Response) {
   const id = Number(req.params.id);
+  const name = String(req.body.name).trim();
   const description = String(req.body.description).trim();
   const price = Number(req.body.price);
+  const type = req.body.type as ProductCategory;
 
-  const existing = await productsService.getProductById(id);
+  await productsService.getProductById(id);
+
   let imageUrl: string | undefined;
-
   if (req.file) {
-    const type = existing.type as ProductCategory;
     imageUrl = await cloudinaryService.uploadProductImageFromFile(req.file, type);
   }
 
   const product = await productsService.updateProduct(id, {
+    name,
     price,
     description,
+    type,
     ...(imageUrl !== undefined ? { imageUrl } : {}),
   });
 

@@ -59,8 +59,10 @@ export type CreateProductPayload = {
 };
 
 export type UpdateProductPayload = {
+  name: string;
   price: number;
   description: string;
+  type: ProductCategory;
   image?: File;
 };
 

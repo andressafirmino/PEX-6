@@ -8,9 +8,13 @@ export const productSchema = Joi.object<Omit<Products, 'imageUrl' | 'isVisible'>
   type: Joi.string().valid('snacks', 'drinks', 'desserts').required(),
 });
 
-export const productUpdateSchema = Joi.object<Pick<ProductUpdateData, 'price' | 'description'>>({
+export const productUpdateSchema = Joi.object<
+  Pick<ProductUpdateData, 'name' | 'price' | 'description' | 'type'>
+>({
+  name: Joi.string().trim().required(),
   price: Joi.number().precision(2).positive().required(),
   description: Joi.string().trim().required(),
+  type: Joi.string().valid('snacks', 'drinks', 'desserts').required(),
 });
 
 export const productIdParamsSchema = Joi.object({

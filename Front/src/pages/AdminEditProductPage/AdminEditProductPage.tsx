@@ -2,7 +2,10 @@ import axios from 'axios';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../../context/auth';
-import { PRODUCT_CATEGORY_LABELS, type ProductCategory } from '../../protocols';
+import {
+  PRODUCT_CATEGORY_OPTIONS,
+  type ProductCategory,
+} from '../../protocols';
 import { productsService } from '../../services';
 import {
   Actions,
@@ -14,6 +17,7 @@ import {
   Message,
   PageContainer,
   PreviewImage,
+  Select,
   SubmitButton,
   Subtitle,
   TextArea,
@@ -23,7 +27,6 @@ import {
   CurrentImageLabel,
   ImageChoiceGroup,
   ImageChoiceOption,
-  MetaLine,
   SecondaryButton,
 } from './style';
 
@@ -45,7 +48,7 @@ export default function AdminEditProductPage() {
   const navigate = useNavigate();
 
   const [name, setName] = useState('');
-  const [type, setType] = useState<ProductCategory | null>(null);
+  const [type, setType] = useState<ProductCategory>('snacks');
   const [price, setPrice] = useState(0);
   const [description, setDescription] = useState('');
   const [currentImageUrl, setCurrentImageUrl] = useState('');
@@ -54,6 +57,7 @@ export default function AdminEditProductPage() {
   const [previewUrl, setPreviewUrl] = useState('');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
@@ -81,6 +85,7 @@ export default function AdminEditProductPage() {
     async function loadProduct() {
       setLoading(true);
       setError('');
+      setLoaded(false);
       try {
         const product = await productsService.getProductById(productId);
         if (!isMounted) return;
@@ -89,6 +94,7 @@ export default function AdminEditProductPage() {
         setPrice(product.price);
         setDescription(product.description);
         setCurrentImageUrl(product.imageUrl?.trim() ?? '');
+        setLoaded(true);
       } catch (err) {
         if (!isMounted) return;
         if (handleAuthError(err)) return;
@@ -147,11 +153,15 @@ export default function AdminEditProductPage() {
 
     try {
       const updated = await productsService.updateProduct(productId, {
+        name: name.trim(),
         price: Number(price),
         description: description.trim(),
+        type,
         ...(changeImage && imageFile ? { image: imageFile } : {}),
       });
 
+      setName(updated.name);
+      setType(updated.type);
       setPrice(updated.price);
       setDescription(updated.description);
       setCurrentImageUrl(updated.imageUrl?.trim() ?? '');
@@ -170,23 +180,45 @@ export default function AdminEditProductPage() {
     }
   }
 
+  const formDisabled = !loaded;
+
   return (
     <PageContainer>
       <Card onSubmit={handleSubmit}>
         <Title>Editar produto</Title>
-        <Subtitle>Altere preço, descrição e, se quiser, a imagem.</Subtitle>
+        <Subtitle>Altere nome, categoria, preço, descrição e, se quiser, a imagem.</Subtitle>
 
         {loading ? <Message $variant="success">Carregando produto...</Message> : null}
 
-        {!loading && name ? (
-          <MetaLine>
-            <strong>{name}</strong>
-            {type ? ` · ${PRODUCT_CATEGORY_LABELS[type]}` : ''}
-          </MetaLine>
-        ) : null}
-
         {!loading ? (
           <>
+            <FieldGroup>
+              <Label htmlFor="name">Nome</Label>
+              <Input
+                id="name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+                disabled={formDisabled}
+              />
+            </FieldGroup>
+
+            <FieldGroup>
+              <Label htmlFor="type">Categoria</Label>
+              <Select
+                id="type"
+                value={type}
+                onChange={(e) => setType(e.target.value as ProductCategory)}
+                disabled={formDisabled}
+              >
+                {PRODUCT_CATEGORY_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </Select>
+            </FieldGroup>
+
             <FieldGroup>
               <Label htmlFor="price">Preço (R$)</Label>
               <Input
@@ -197,7 +229,7 @@ export default function AdminEditProductPage() {
                 value={price || ''}
                 onChange={(e) => setPrice(Number(e.target.value))}
                 required
-                disabled={Boolean(error && !name)}
+                disabled={formDisabled}
               />
             </FieldGroup>
 
@@ -208,7 +240,7 @@ export default function AdminEditProductPage() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 required
-                disabled={Boolean(error && !name)}
+                disabled={formDisabled}
               />
             </FieldGroup>
 
@@ -230,7 +262,7 @@ export default function AdminEditProductPage() {
                     name="change-image"
                     checked={!changeImage}
                     onChange={() => handleImageChoice(false)}
-                    disabled={Boolean(error && !name)}
+                    disabled={formDisabled}
                   />
                   Manter imagem atual
                 </ImageChoiceOption>
@@ -240,7 +272,7 @@ export default function AdminEditProductPage() {
                     name="change-image"
                     checked={changeImage}
                     onChange={() => handleImageChoice(true)}
-                    disabled={Boolean(error && !name)}
+                    disabled={formDisabled}
                   />
                   Sim, enviar nova imagem
                 </ImageChoiceOption>
@@ -266,7 +298,7 @@ export default function AdminEditProductPage() {
             {success ? <Message $variant="success">{success}</Message> : null}
 
             <Actions>
-              <SubmitButton type="submit" disabled={saving || !name}>
+              <SubmitButton type="submit" disabled={saving || formDisabled}>
                 {saving ? 'Salvando...' : 'Salvar alterações'}
               </SubmitButton>
               <SecondaryButton type="button" onClick={() => navigate('/admin/cardapio')}>

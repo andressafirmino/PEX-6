@@ -49,8 +49,10 @@ export type AdminMenuType = {
 export type ProductVisibilityUpdate = Pick<AdminMenuItemType, 'id' | 'isVisible'>;
 
 export type ProductUpdateData = {
+  name: string;
   price: number;
   description: string;
+  type: ProductCategory;
   imageUrl?: string;
 };
 

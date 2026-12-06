@@ -37,8 +37,10 @@ async function createProduct(payload: CreateProductPayload): Promise<ProductReco
 
 async function updateProduct(id: number, payload: UpdateProductPayload): Promise<ProductRecord> {
   const formData = new FormData();
+  formData.append('name', payload.name);
   formData.append('price', String(payload.price));
   formData.append('description', payload.description);
+  formData.append('type', payload.type);
   if (payload.image) {
     formData.append('image', payload.image);
   }
