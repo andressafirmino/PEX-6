@@ -28,6 +28,7 @@ const GlobalStyle = createGlobalStyle`
         border-radius: 9px;
         box-shadow: 0px 0px 10px -4px rgba(0, 0, 0, 0.25);
         z-index: 1;
+        pointer-events: none;
     }
 `;
 export default GlobalStyle;

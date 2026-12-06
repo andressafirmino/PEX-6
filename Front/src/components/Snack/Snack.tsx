@@ -1,11 +1,21 @@
-import { CheckIcon, DescriptionSnack, ImageSnack, NameSnack, PriceSnack, SnackContainer } from './style';
-import type { MenuItemType } from '../../protocols';
 import { useContext } from 'react';
 import { ItemsContext } from '../../context/items';
+import type { MenuItemType } from '../../protocols';
+import { useAuth } from '../../context/auth';
+import QuantityControls from '../QuantityControls/QuantityControls';
+import {
+  DescriptionSnack,
+  ImageSnack,
+  NameSnack,
+  PriceSnack,
+  SnackContainer,
+} from './style';
 
 export default function Snack({ snack }: { snack: MenuItemType }) {
-  const { selectedItems } = useContext(ItemsContext);
-  const selected = selectedItems.some((item) => item.name === snack.name);
+  const { getQuantity, increaseItem, decreaseItem } = useContext(ItemsContext);
+  const { isAdmin } = useAuth();
+  const quantity = getQuantity(snack.id);
+  const selected = quantity > 0;
 
   return (
     <SnackContainer className={selected ? 'selected' : ''}>
@@ -23,7 +33,12 @@ export default function Snack({ snack }: { snack: MenuItemType }) {
             currency: 'BRL',
           }).format(snack.price)}
         </p>
-        {selected ? <CheckIcon></CheckIcon> : <></>}
+        <QuantityControls
+          quantity={quantity}
+          disabled={isAdmin}
+          onIncrease={() => increaseItem(snack)}
+          onDecrease={() => decreaseItem(snack.id)}
+        />
       </PriceSnack>
     </SnackContainer>
   );

@@ -26,12 +26,14 @@ function isProductCategory(type: string): type is ProductCategory {
 }
 
 function toMenuItem(product: {
+  id: number;
   name: string;
   price: number;
   description: string;
   imageUrl: string | null;
 }): MenuItemType {
   return {
+    id: product.id,
     name: product.name,
     price: product.price,
     description: product.description,
